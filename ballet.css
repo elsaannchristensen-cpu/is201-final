@@ -16,45 +16,48 @@ h1 {
 .header {
   text-align: center;
   background-color: #f7e3e8;
-  padding
+  padding: 32px 20px;
 }
 
 nav {
   text-align: center;
   background-color: ;
-  padding
+  padding: 12px;
 }
 
 nav a {
   color:#8e3b4f;
   text-decoration: none;
-  margin: auto;
-  hover: #c9a24b;
+  margin: 0 12px;
+}
+
+nav a:hover {
+  color: #c9a24b;
 }
 
 .intro {
   background-color: white;
-  max-width: 800 px;
-  margin: 20 px auto;
-  padding
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 24px 32px;
   border-radius:
   box-shadow
 }
 
 .section {
   background-color: white;
-  max-width: 800 px;
-  margin: 20 px auto;
-  padding
-  border-radius:
-  box-shadow
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 24px 32px;
+  border-radius: 12px
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08)
 }
 
 h2 {
   color: #8e3b4f;
-  font-size: 30 px;
+  font-size: 30px;
   font-family: 'Playfair Display', Georgia, serif;
-  border-bottom: gold;
+  border-bottom: 2px solid #c9a24b;
   text-align: center;
 }
 
@@ -63,11 +66,13 @@ img {
   border-radius: 100%;
   display: block;
   margin: auto;
-  height: 100 px;
+  height: 200px;
 }
 
 .footer {
   margin: auto;
-  font-size: 18 px;
-  color: 
+  text-align: center;
+  margin: auto;
+  font-size: 18px;
+  color: #8A7F7A;
 }
