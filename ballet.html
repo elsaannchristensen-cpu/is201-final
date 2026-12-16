@@ -1,20 +1,61 @@
+
 <!DOCTYPE html>
 <html>
 <head>
   <title>Ballet</title>
   <link rel="stylesheet" href="ballet.css">
+</head>
+<body>
+
+  <div class="header">
+    <h1>Ballet</h1>
+    <p>A subtitle you write</p>
+  </div>
 
   <nav>
     <a href="index.html">Home</a>
     <a href="resume.html">Résumé</a>
     <a href="game.html">Play the Game</a>
     <a href="#ballets">The Ballets</a>
+    <a href="#watch">Watch</a>
+    <a href="#numbers">By the Numbers</a>
   </nav>
-</head>
-<body>
-  <h1>Ballet</h1>
-  
+
+  <div class="intro">
+    <p>Your intro paragraph — why ballet, what this page is.</p>
+    <img src="your-image.jpg" alt="Describe the image">
+  </div>
+
+  <div class="section" id="ballets">
+    <h2>Five Ballets to Know</h2>
+    <ol>
+      <li>First ballet title
+        <ul>
+          <li>Composer: ...</li>
+          <li>The story: ...</li>
+          <li>Famous moment: ...</li>
+        </ul>
+      </li>
+      <!-- repeat this pattern for five ballets -->
+    </ol>
+  </div>
+
+  <div class="section" id="watch">
+    <h2>Watch</h2>
+    <p>A sentence about the video you picked.</p>
+    <!-- YouTube embed code goes here -->
+    <iframe width="560" height="315" src="https://www.youtube.com/embed/DZrS8T4Qsn4?si=57NriGLdqD-IWx0y" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+  </div>
+
+  <div class="section" id="numbers">
+    <h2>By the Numbers</h2>
+    <p>A sentence about the Firebird visualization.</p>
+    <!-- Move your existing Tableau embed into this div -->
     <div class='tableauPlaceholder' id='viz1797377224810' style='position: relative'><noscript><a href='#'><img alt='Firebird! ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Th&#47;TheFirebirdSuiteInfernalDance&#47;Firebird&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='TheFirebirdSuiteInfernalDance&#47;Firebird' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;Th&#47;TheFirebirdSuiteInfernalDance&#47;Firebird&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1797377224810');                    var vizElement = divElement.getElementsByTagName('object')[0];                    vizElement.style.width='1200px';vizElement.style.height='2127px';                    var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
 
-  </body>
+  <div class="footer">
+    <p>Built by Elsa — <a href="index.html">back to my professional site</a></p>
+  </div>
+
+</body>
 </html>
