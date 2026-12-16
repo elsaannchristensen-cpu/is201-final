@@ -76,3 +76,22 @@ img {
   font-size: 18px;
   color: #8A7F7A;
 }
+
+.tableauPlaceholder {
+  width: 100% !important;
+  max-width: 100%;
+  overflow: hidden;
+}
+.tableauPlaceholder object,
+.tableauPlaceholder iframe {
+  max-width: 100%;
+}
+
+
+
+
+
+
+
+
+
