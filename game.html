@@ -23,6 +23,16 @@
   .chip.selected { border-color:#C9A24B; background:#F7E3E8; font-weight:bold; }
   #randomize { background:#8E3B4F; color:#fff; border:none; border-radius:999px; padding:10px 22px; font-size:16px; cursor:pointer; margin-top:8px; }
   #randomize:hover { background:#C9A24B; }
+  .theme-card { background:#fff; border:2px solid #C9A24B; border-radius:12px; padding:12px 16px; margin-bottom:12px; }
+  .theme-label { font-size:12px; letter-spacing:2px; text-transform:uppercase; color:#C48B9A; }
+  #theme-name { font-family:'Playfair Display',Georgia,serif; font-size:24px; color:#8E3B4F; }
+  #theme-desc { margin:6px 0 10px; font-size:14px; }
+  #runway { background:#C9A24B; color:#fff; border:none; border-radius:999px; padding:10px 22px; font-size:16px; cursor:pointer; margin:8px 0 0 8px; }
+  #runway:hover { background:#8E3B4F; }
+  #result { margin-top:14px; background:#fff; border-radius:12px; padding:14px; box-shadow:0 2px 8px rgba(0,0,0,.06); }
+  #stars { font-size:28px; color:#C9A24B; letter-spacing:4px; }
+  #score-line { font-weight:bold; color:#8E3B4F; margin:4px 0; }
+  #judge-comment { font-style:italic; margin:0; }
 </style>
 </head>
 <body>
@@ -33,6 +43,12 @@
 </header>
 <main>
   <div class="stage">
+    <div class="theme-card">
+    <div class="theme-label">Tonight's theme</div>
+    <div id="theme-name"></div>
+    <p id="theme-desc"></p>
+    <button id="new-theme" class="chip">New theme</button>
+    </div>
     <svg viewBox="0 0 300 520" role="img" aria-label="Ballerina you can dress">
       <!-- arms -->
       <path class="skin-stroke" d="M118 118 Q72 132 48 178" fill="none" stroke-width="15" stroke-linecap="round"/>
@@ -219,8 +235,66 @@ document.getElementById('randomize').onclick = () => {
   render(); buildWardrobe();
 };
 
+  <button id="runway">Walk the runway</button>
+  <div id="result" style="display:none">
+  <div id="stars"></div>
+  <div id="score-line"></div>
+  <p id="judge-comment"></p>
+  </div>
+
 render();
 buildWardrobe();
+
+
+// ===== Themes and judging — rewrite the judge's comments in your voice =====
+const THEMES = [
+  {name:'Swan Lake', desc:'Tonight she dances Odette, the Swan Queen. Think white, silver, and grace.',
+   wants:['swan','elegant','classic'], style:'pancake', accessory:'tiara'},
+  {name:'Nutcracker Party', desc:'Clara at the Christmas party — sweet, sparkly, and festive.',
+   wants:['nutcracker','sweet','sparkly'], style:'pancake', accessory:'bow'},
+  {name:'Firebird', desc:'She is the Firebird — fiery, wild, unforgettable.',
+   wants:['firebird','bold','gold'], style:'wrap', accessory:'flowers'},
+  {name:'Modern Gala', desc:'Opening night on the red carpet. Sleek and glamorous.',
+   wants:['gala','sleek','sparkly'], style:'wrap', accessory:'none'},
+  {name:'Rehearsal Day', desc:'Studio rehearsal at 9 AM. Comfortable and classic.',
+   wants:['rehearsal','classic'], style:'wrap', accessory:'none'}
+];
+const JUDGE = {
+  5:['A standing ovation! She IS the theme.', 'Flawless. The audience is on its feet.'],
+  4:['Beautifully on theme — one tiny tweak from perfection.', 'The judges are smiling. Lovely work.'],
+  3:['A lovely look, though the theme got a little lost.', 'Pretty! The theme is in there somewhere.'],
+  2:['Pretty, but did she read the theme card?', 'The judges are tilting their heads.'],
+  1:['Bold choice. The judges are... confused.', 'Somewhere, a choreographer just fainted.']
+};
+let currentTheme = null;
+function drawTheme() {
+  currentTheme = THEMES[Math.floor(Math.random() * THEMES.length)];
+  document.getElementById('theme-name').textContent = currentTheme.name;
+  document.getElementById('theme-desc').textContent = currentTheme.desc;
+  document.getElementById('result').style.display = 'none';
+}
+function matches(list, hex, wants) {
+  const item = list.find(c => c.hex === hex);
+  return item ? item.tags.some(t => wants.includes(t)) : false;
+}
+function walkRunway() {
+  let score = 0;
+  if (matches(COLORS, state.leotard, currentTheme.wants)) score += 3;
+  if (matches(COLORS, state.tutuColor, currentTheme.wants)) score += 3;
+  if (matches(SHOES, state.shoes, currentTheme.wants)) score += 2;
+  if (state.accessory === currentTheme.accessory) score += 1;
+  if (state.tutuStyle === currentTheme.style) score += 1;
+  const stars = score >= 9 ? 5 : score >= 7 ? 4 : score >= 5 ? 3 : score >= 3 ? 2 : 1;
+  const comments = JUDGE[stars];
+  document.getElementById('stars').textContent = '★'.repeat(stars) + '☆'.repeat(5 - stars);
+  document.getElementById('score-line').textContent = score + ' / 10 for ' + currentTheme.name;
+  document.getElementById('judge-comment').textContent = '“' + comments[Math.floor(Math.random() * comments.length)] + '”';
+  document.getElementById('result').style.display = 'block';
+}
+document.getElementById('new-theme').onclick = drawTheme;
+document.getElementById('runway').onclick = walkRunway;
+drawTheme();
+  
 </script>
 </body>
 </html>
