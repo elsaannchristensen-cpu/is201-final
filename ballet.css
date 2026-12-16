@@ -14,18 +14,47 @@ h1 {
 }
 
 .header {
+  text-align: center;
   background-color: #f7e3e8;
+  padding
 }
 
-nav {}
+nav {
+  text-align: center;
+  background-color: ;
+  padding
+}
 
-.intro {}
+nav a {
+  color:#8e3b4f;
+  text-decoration: none;
+  margin: auto;
+  hover: #c9a24b;
+}
 
-.section {}
+.intro {
+  background-color: white;
+  max-width: 800 px;
+  margin: 20 px auto;
+  padding
+  border-radius:
+  box-shadow
+}
+
+.section {
+  background-color: white;
+  max-width: 800 px;
+  margin: 20 px auto;
+  padding
+  border-radius:
+  box-shadow
+}
 
 h2 {
   color: #8e3b4f;
+  font-size: 30 px;
   font-family: 'Playfair Display', Georgia, serif;
+  border-bottom: gold;
   text-align: center;
 }
 
@@ -34,7 +63,7 @@ img {
   border-radius: 100%;
   display: block;
   margin: auto;
-  height: 200 px;
+  height: 100 px;
 }
 
 .footer {
