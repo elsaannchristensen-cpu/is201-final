@@ -12,3 +12,7 @@ h1 {
   font-family: 'Playfair Display', Georgia, serif;
   text-align: center;
 }
+
+.header {
+  background-color: #f7e3e8;
+}
