@@ -1,1 +1,14 @@
 
+body {
+  background-color: #fdf6f0;
+  color: #333333;
+  font-family: Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+}
+
+h1 {
+  color: #8e3b4f;
+  font-family: 'Playfair Display', Georgia, serif;
+  text-align: center;
+}
